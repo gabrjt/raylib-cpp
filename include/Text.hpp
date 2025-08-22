@@ -84,6 +84,21 @@ public:
         // Nothing.
     }
 
+    Text(Text& other) = delete;
+
+    Text(Text&& other) noexcept
+        : text(std::move(other.text))
+        , fontSize(other.fontSize)
+        , color(other.color)
+        , font(other.font)
+        , spacing(other.spacing) {
+        other.text.clear();
+        other.fontSize = 0;
+        other.color = WHITE;
+        other.font = ::GetFontDefault();
+        other.spacing = 0;
+    }
+
     GETTERSETTER(std::string, Text, text)
     GETTERSETTER(float, FontSize, fontSize)
     GETTERSETTER(::Font, Font, font)
@@ -137,6 +152,28 @@ public:
         color = other.color;
         font = other.font;
         spacing = other.spacing;
+
+        return *this;
+    }
+
+    Text& operator=(Text&& other) noexcept
+    {
+        if (this == &other)
+        {
+            return *this;
+        }
+
+        text = std::move(other.text);
+        fontSize = other.fontSize;
+        color = other.color;
+        font = other.font;
+        spacing = other.spacing;
+
+        other.text.clear();
+        other.fontSize = 0;
+        other.color = WHITE;
+        other.font = ::GetFontDefault();
+        other.spacing = 0;
 
         return *this;
     }
